@@ -1,0 +1,127 @@
+---
+title: Features
+description: Discover the core features of Rrcorp that enable efficient organization and collaboration on project documentation.
+---
+
+## Overview
+
+Rrcorp provides powerful tools to manage your project documentation effectively. You can organize content into dedicated spaces, collaborate seamlessly with teams, track changes through version history, search across all documents, and customize your workspace to fit your workflow. These features help construction teams, architects, and project managers keep everything centralized and accessible.
+
+<Columns cols={3}>
+  <Card title="Space Organization" icon="layers" href="#space-organization">
+    Structure your project docs into intuitive spaces.
+  </Card>
+  <Card title="Document Collaboration" icon="users" href="#collaboration">
+    Work together in real-time with full permissions control.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track and revert changes effortlessly.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Search Functionality" icon="search" href="#search">
+    Find content instantly across your entire documentation.
+  </Card>
+  <Card title="Customization Options" icon="settings" href="#customization">
+    Tailor your workspace with themes and layouts.
+  </Card>
+</Columns>
+
+## Space Organization
+
+Organize your project documentation into spaces for different phases like planning, construction, and handover. Each space acts as a container for related pages, folders, and files.
+
+<Steps>
+  <Step title="Create a New Space" icon="plus">
+    Navigate to the sidebar and select `New Space`. Enter a name like "One Downtown Project" and choose a template for construction docs.
+  </Step>
+  <Step title="Add Pages and Folders">
+    Inside the space, create pages for blueprints, timelines, and budgets. Drag folders to nest related content.
+  </Step>
+  <Step title="Share the Space">
+    Invite team members with viewer, editor, or admin roles.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use space templates to standardize documentation across multiple projects.
+</Callout>
+
+## Document Collaboration
+
+Collaborate on documents with real-time editing, comments, and @mentions. Changes sync instantly, reducing email back-and-forth.
+
+<Tabs>
+  <Tab title="Real-time Editing" icon="edit-3">
+    Multiple users edit simultaneously. Cursor indicators show who is active.
+  </Tab>
+  <Tab title="Comments & Mentions" icon="message-circle">
+    Add threaded comments and @mention teammates for quick feedback.
+  </Tab>
+</Tabs>
+
+## Version History
+
+Every edit creates a new version, allowing you to view diffs, restore previous states, or compare changes.
+
+<Expandable title="View Version Details" default-open="true">
+  Click the history icon on any page to see a timeline of changes. Select two versions to highlight differences.
+
+  ```javascript
+  // Example diff view structure
+  {
+    "version": "1.2",
+    "author": "john@rrcorp.in",
+    "changes": ["Added floor plans", "Updated budget table"],
+    "timestamp": "2024-10-15T10:30:00Z"
+  }
+  ```
+</Expandable>
+
+## Search Functionality
+
+Search across all spaces, pages, and attachments with full-text capabilities. Filters refine results by space, date, or author.
+
+| Feature | Description |
+|---------|-------------|
+| Global Search | Query from the top bar for instant results |
+| Advanced Filters | Narrow by type, space, or modified date |
+| Attachments | Index PDFs and images for content search |
+
+## Customization Options
+
+Personalize your Rrcorp workspace with themes, layouts, and integrations.
+
+<CodeGroup tabs="Theme Config,Layout Config">
+  ```json
+  // themes.json - Customize brand colors
+  {
+    "primaryColor": "#3B82F6",
+    "slogan": "We create spaces that elevate and inspire."
+  }
+  ```
+  ```json
+  // layout.json - Sidebar and dashboard setup
+  {
+    "sidebar": ["Spaces", "Projects", "Favorites"],
+    "dashboardWidgets": ["Recent Docs", "Team Activity"]
+  }
+  ```
+</CodeGroup>
+
+<Callout kind="info">
+  Save custom configurations as presets for team-wide use.
+</Callout>
+
+<Board title="Upcoming Features">
+  <BoardColumn title="Planned" color="0" icon="calendar">
+    <BoardCard title="AI Summaries" description="Auto-generate project overviews" icon="zap" dueDate="2025-01-15" />
+  </BoardColumn>
+  <BoardColumn title="In Progress" color="1" icon="loader-2">
+    <BoardCard title="Mobile App" description="Edit docs on the go" icon="smartphone" />
+  </BoardColumn>
+  <BoardColumn title="Completed" color="2" icon="check-circle">
+    <BoardCard title="Export to PDF" description="Download full project binders" createdAt="2024-11-01" />
+  </BoardColumn>
+</Board>

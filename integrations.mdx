@@ -1,0 +1,185 @@
+---
+title: Integrations
+description: Connect Rrcorp with external tools and services to enhance your documentation workflows.
+---
+
+## Overview
+
+Rrcorp supports seamless integrations with popular third-party services, webhooks for real-time updates, embedding capabilities, export options, and a robust API. These features enable you to customize your documentation space, automate workflows, and connect with your existing tools.
+
+<Callout kind="info">
+  Start with the third-party integrations below, then explore webhooks and the API for advanced automation.
+</Callout>
+
+## Third-Party App Connections
+
+Connect Rrcorp to tools like Slack, GitHub, and Google Workspace to streamline collaboration on your documentation projects.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com">
+    Receive notifications for document updates and share links directly in channels.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com">
+    Sync repositories with your docs for version-controlled content management.
+  </Card>
+  <Card title="Google Drive" icon="file-text" href="https://drive.google.com">
+    Import and embed Drive files to keep external references up to date.
+  </Card>
+</Columns>
+
+## Webhook Configuration
+
+Set up webhooks to trigger actions on external events, such as notifying your team when a document changes.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to Settings > Integrations > Webhooks and click "New Webhook".
+  </Step>
+  <Step title="Configure Endpoint" icon="link">
+    Enter your endpoint URL, like `https://your-webhook-url.com/rrcorp`.
+  </Step>
+  <Step title="Test and Save" icon="zap">
+    Send a test payload and save the configuration.
+  </Step>
+</Steps>
+
+Example incoming webhook payload:
+
+<CodeGroup tabs="JSON,cURL">
+  ```json
+  {
+    "event": "document.updated",
+    "document_id": "doc_123",
+    "space_id": "space_456",
+    "timestamp": "2024-01-15T10:30:00Z"
+  }
+  ```
+  ```bash
+  curl -X POST https://api.rrcorp.in/v1/webhooks/endpoint \
+    -H "Content-Type: application/json" \
+    -d '{
+      "event": "document.updated",
+      "document_id": "doc_123"
+    }'
+  ```
+</CodeGroup>
+
+## Embed External Content
+
+Embed live content from other platforms to enrich your documentation without leaving Rrcorp.
+
+<Tabs>
+  <Tab title="YouTube" icon="video">
+    Use this embed code:
+    
+    ````html
+    <iframe
+      width="560"
+      height="315"
+      src="https://www.youtube.com/embed/VIDEO_ID"
+      title="YouTube video player"
+      frameborder="0"
+      allowfullscreen
+    ></iframe>
+    ````
+  </Tab>
+  <Tab title="Figma" icon="figma">
+    Paste your Figma embed URL directly into a block.
+    
+    <Callout kind="tip">
+      Ensure the Figma file is set to public for embedding.
+    </Callout>
+  </Tab>
+</Tabs>
+
+## Export to Other Formats
+
+Export your documentation to various formats for sharing or archiving.
+
+<Tabs>
+  <Tab title="PDF" icon="file-text">
+    <Steps>
+      <Step title="Select Pages">Choose the pages or space to export.</Step>
+      <Step title="Customize">Set margins and include/exclude comments.</Step>
+      <Step title="Download">Generate and download the PDF.</Step>
+    </Steps>
+  </Tab>
+  <Tab title="Markdown" icon="code">
+    Export as raw Markdown for GitHub or other CMS.
+    
+    ```bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+      https://api.rrcorp.in/v1/spaces/space_456/export/markdown
+    ```
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Export Options">
+  Use the API for bulk exports or automate with scripts. See the API section below for details.
+</Expandable>
+
+## API Overview
+
+Rrcorp's REST API lets you programmatically manage spaces, documents, and integrations.
+
+<ParamField path="space_id" param-type="string" required="true">
+  Unique identifier for your documentation space.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Bearer YOUR_API_KEY`.
+</ParamField>
+
+Example: List integrations.
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl https://api.rrcorp.in/v1/integrations \
+    -H "Authorization: Bearer YOUR_API_KEY"
+  ```
+  ```javascript
+  const response = await fetch('https://api.rrcorp.in/v1/integrations', {
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY'
+    }
+  });
+  const integrations = await response.json();
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "integrations": [
+      {
+        "id": "int_123",
+        "type": "slack",
+        "status": "active",
+        "created_at": "2024-01-15T10:00:00Z"
+      }
+    ]
+  }
+  ```
+</Response>
+
+## Integration Roadmap
+
+Track upcoming integrations and features.
+
+<Board title="Integrations Roadmap">
+  <BoardColumn title="Planned" color="0" icon="calendar">
+    <BoardCard title="Notion Sync" description="Import Notion pages" icon="file" dueDate="2024-12-15" />
+    <BoardCard title="Zapier" description="No-code automations" icon="zap" />
+  </BoardColumn>
+  <BoardColumn title="In Progress" color="1" icon="loader-2">
+    <BoardCard title="Airtable" description="Database syncing" author="Dev Team" />
+  </BoardColumn>
+  <BoardColumn title="Live" color="2" icon="check-circle">
+    <BoardCard title="Slack Notifications" createdAt="2024-11-01" />
+    <BoardCard title="GitHub Sync" createdAt="2024-10-20" />
+  </BoardColumn>
+</Board>
+
+<Callout kind="tip">
+  Check the changelog for the latest integration updates and visit [api.rrcorp.in](https://api.rrcorp.in) for full API docs.
+</Callout>

@@ -1,0 +1,150 @@
+---
+title: Quickstart
+description: Get started with Rrcorp quickly by creating an account, setting up your first documentation space, and publishing your initial document.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An active email address for account verification
+- Optional: A GitHub account for version control integration
+
+</Callout>
+
+Rrcorp works entirely in your browser, so no downloads or installations are required.
+
+## Create Your Account
+
+Sign up in under a minute to access your documentation workspace.
+
+<Steps>
+  <Step title="Visit the Signup Page" icon="external-link">
+    Navigate to the [Rrcorp signup page](https://rrcorp.in/signup).
+  </Step>
+  <Step title="Enter Your Details" icon="user">
+    Provide your email, full name, and a secure password. Accept the terms of service.
+  </Step>
+  <Step title="Verify Your Email" icon="mail">
+    Check your inbox for a verification email from Rrcorp and click the confirmation link.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the login page and sign in with your new credentials. You'll land on your dashboard.
+  </Step>
+</Steps>
+
+<Callout kind="success">
+  Success! You're now ready to create your first documentation space.
+</Callout>
+
+## Set Up Your First Space
+
+A space organizes your project documentation. Create one for your current project.
+
+<Steps>
+  <Step title="Click New Space" icon="plus">
+    From your dashboard, select **New Space** in the top right.
+  </Step>
+  <Step title="Name Your Space" icon="edit-3">
+    Enter a name like `My Project Docs` and add an optional description: `Central hub for all project documentation`.
+  </Step>
+  <Step title="Choose Privacy" icon="shield">
+    Select **Public**, **Private**, or **Workspace** visibility based on your needs.
+  </Step>
+  <Step title="Create Space" icon="check-circle">
+    Click **Create**. Your new space appears in the sidebar.
+  </Step>
+</Steps>
+
+## Add and Publish Your First Document
+
+Documents are MDX-powered pages. Start with a simple `introduction.mdx`.
+
+<Tabs>
+  <Tab title="Visual Editor" icon="edit-3">
+
+    <Steps>
+      <Step title="New Document">
+        In your space, click **New Document** and name it `introduction.mdx`.
+      </Step>
+      <Step title="Add Frontmatter">
+        Paste this YAML at the top:
+      </Step>
+    </Steps>
+
+````mdx
+```
+---
+title: Introduction
+description: Welcome to my project.
+---
+```
+````
+
+    <Step title="Write Content">
+      Add headings and text below the frontmatter. Preview in real-time.
+    </Step>
+    <Step title="Publish">
+      Click **Publish** to make it live.
+    </Step>
+
+  </Tab>
+  <Tab title="Markdown Mode" icon="code">
+
+    Use raw markdown for advanced formatting.
+
+````mdx
+```
+## Overview
+
+Your project starts here.
+
+- Feature one
+- Feature two
+```
+````
+
+    Save and publish directly from the editor.
+
+  </Tab>
+</Tabs>
+
+## Basic Navigation
+
+Master the interface quickly:
+
+<Columns cols={2}>
+  <Card title="Sidebar" icon="menu" href="#">
+    Access spaces, documents, and settings. Drag to reorder.
+  </Card>
+  <Card title="Editor Toolbar" icon="edit-3" href="#">
+    Format text, insert images, and manage versions.
+  </Card>
+  <Card title="Preview Pane" icon="eye" href="#">
+    See live changes without publishing.
+  </Card>
+  <Card title="Search" icon="search" href="#">
+    Find documents across all spaces instantly (`Cmd/Ctrl + K`).
+  </Card>
+</Columns>
+
+## Next Steps
+
+<Callout kind="tip">
+  Explore advanced features like custom domains, integrations, and collaboration.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Collaboration" icon="users" href="/collaboration">
+    Invite team members and manage permissions.
+  </Card>
+  <Card title="Custom Domains" icon="globe" href="/custom-domains">
+    Connect your own domain for branded docs.
+  </Card>
+  <Card title="Integrations" icon="plug" href="/integrations">
+    Sync with GitHub, Slack, and more.
+  </Card>
+</Columns>
